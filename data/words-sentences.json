@@ -360,18 +360,6 @@
     "model": "gemini-3-flash-preview"
   },
   {
-    "word_ar": "مُتَرَابِطٌ",
-    "word_plain": "مترابط",
-    "pos": "sifət",
-    "root": "ر-ب-ط",
-    "word_az": "sıx bağlı",
-    "sentence_ar": "تَجْتَمِعُ عَائِلَةُ إِبْرَاهِيمَ كُلَّ يَوْمٍ لِأَنَّهُمْ أُسْرَةٌ مُتَرَابِطَةٌ جِدًّا وَمُتَحَابَّةٌ.",
-    "sentence_az": "İbrahimin ailəsi hər gün toplaşır, çünki onlar çox sıx bağlı və mehriban bir ailədir.",
-    "topic": "ailə",
-    "created_at": "2026-12-26T22:53:47.873Z",
-    "model": "gemini-3-flash-preview"
-  },
-  {
     "word_ar": "تَوَاضُعًا",
     "word_plain": "تواضعا",
     "pos": "zərf",
