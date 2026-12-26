@@ -350,11 +350,19 @@ export function validateItem(item, known = new Set()) {
     if (hit) reasons.push("əxlaqa zidd/qadağan söz: " + b);
   }
 
+  // Eyni hərf üzərində təkrarlanan və ya ziddiyyətli hərəkə (məs. مِِ, اِْ)
+  for (const f of [word, sent]) {
+    if (/\u0650\u0650|[\u064B-\u0650]\u0652|\u0652[\u064B-\u0650]|\u064E\u064E|\u064F\u064F/u.test(f)) {
+      reasons.push("hərəkə ardıcıllığı yanlışdır");
+      break;
+    }
+  }
+
   // Ləhcə sözləri və məlum səhv yazılışlar
   const plainNorm = normalizeArabic(plain);
   if (["سفريه"].includes(plainNorm)) reasons.push("ləhcə sözü: " + plain);
   const sentPlain = stripHarakat(sent);
-  for (const badWord of ["المتكبة", "المحاجير", "المحاجير", "يكلم ", "الباحث ", "المركز "]) {
+  for (const badWord of ["المتكبة", "المحاجير", "يكلم", "الباحث", "المركز", "نفيعة", "مركِض", "كابر", "الحقيلة", "سبوع"]) {
     if ((" " + sentPlain + " ").includes(" " + badWord.trim() + " ") || (" " + sentPlain).includes(" " + badWord)) {
       if (badWord.trim() === "الباحث" && /الْبَاحِث/.test(sent)) continue;
       reasons.push("səhv yazılış: " + badWord.trim());
