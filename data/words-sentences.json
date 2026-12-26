@@ -12,18 +12,6 @@
     "model": "gemini-3.6-flash"
   },
   {
-    "word_ar": "مِهْنَةٌ",
-    "word_plain": "مهنة",
-    "pos": "isim",
-    "root": "م-ه-ن",
-    "word_az": "peşə",
-    "sentence_ar": "اخْتَارَ خَالِدٌ مِهْنَةَ التَّدْرِيسِ لِيَنْفَعَ أَبْنَاءَ وَطَنِهِ.",
-    "sentence_az": "Xalid vətəninin övladlarına fayda vermək üçün müəllimlik peşəsini seçdi.",
-    "topic": "iş",
-    "created_at": "2026-12-26T21:21:10.949Z",
-    "model": "gemini-3.5-flash-lite"
-  },
-  {
     "word_ar": "نَشَاطٌ",
     "word_plain": "نشاط",
     "pos": "isim",
@@ -33,30 +21,6 @@
     "sentence_az": "Gündəlik fəallıq daimi sağlamlığı və afiyyəti qorumağa kömək edir",
     "topic": "sağlamlıq",
     "created_at": "2026-12-26T21:23:10.229Z",
-    "model": "gemini-3.5-flash-lite"
-  },
-  {
-    "word_ar": "رَعَى",
-    "word_plain": "رعى",
-    "pos": "feil",
-    "root": "ر-ع-ي",
-    "word_az": "otarmaq",
-    "sentence_ar": "رَعَى الرَّاعِي الْغَنَمَ فِي الْمَرْجِ الْأَخْضَرِ طَوَالَ الْيَوْمِ.",
-    "sentence_az": "Çoban bütün gün yaşıllıq çəmənlikdə qoyunları otardı.",
-    "topic": "heyvanlar",
-    "created_at": "2026-12-26T21:25:30.070Z",
-    "model": "gemini-3.5-flash-lite"
-  },
-  {
-    "word_ar": "صَبُورٌ",
-    "word_plain": "صبور",
-    "pos": "sifət",
-    "root": "ص-ب-ر",
-    "word_az": "səbirli",
-    "sentence_ar": "كَانَ الرَّجُلُ صَبُوراً عِنْدَمَا وَاجَهَ الصِّعَابَ فِي حَيَاتِهِ",
-    "sentence_az": "Kişi həyatındakı çətinliklərlə qarşılaşanda səbirli idi.",
-    "topic": "səbir",
-    "created_at": "2026-12-26T21:26:28.412Z",
     "model": "gemini-3.5-flash-lite"
   },
   {
@@ -108,25 +72,13 @@
     "model": "gemini-3.5-flash-lite"
   },
   {
-    "word_ar": "عَاصِفَةٌ",
-    "word_plain": "عاصفة",
-    "pos": "isim",
-    "root": "ع-ص-ف",
-    "word_az": "fırtına",
-    "sentence_ar": "هَبَّتْ عَاصِفَةٌ قَوِيَّةٌ فِي اللَّيْلِ فَكَسَرَتْ بَعْضَ الْأَغْصَانِ.",
-    "sentence_az": "Gecə güclü fırtına qopdu və bəzi budaqları sındırdı.",
-    "topic": "hava və fəsillər",
-    "created_at": "2026-12-26T21:28:57.179Z",
-    "model": "gemini-3.5-flash-lite"
-  },
-  {
     "word_ar": "مُبَكِّراً",
     "word_plain": "مبكرا",
     "pos": "zərf",
     "root": "ب-ك-ر",
-    "word_az": "vaxtından əvvəl",
+    "word_az": "erkən",
     "sentence_ar": "يَسْتَيْقِظُ خَالِدٌ مُبَكِّراً كُلَّ يَوْمٍ لِقِرَاءَةِ الْقُرْآنِ",
-    "sentence_az": "Xalid hər gün Qurani-Kərim oxumaq üçün vaxtından əvvəl oyanır.",
+    "sentence_az": "Xalid hər gün Quran oxumaq üçün erkən oyanır.",
     "topic": "vaxt",
     "created_at": "2026-12-26T21:29:03.727Z",
     "model": "gemini-3.5-flash-lite"
@@ -138,7 +90,7 @@
     "root": "ع-و-ن",
     "word_az": "yardımlaşmaq",
     "sentence_ar": "تَعَاوَنَ الصَّدِيقَانِ عَلَى حِفْظِ الْقُرْآنِ الْكَرِيمِ فِي الْمَسْجِدِ.",
-    "sentence_az": "İki dost məsciddə Kərim Quranı əzbərləmək üçün yardımlaşdılar.",
+    "sentence_az": "İki dost məsciddə Qurani-Kərimi əzbərləmək üçün yardımlaşdılar.",
     "topic": "dostluq",
     "created_at": "2026-12-26T21:29:17.343Z",
     "model": "gemini-3.5-flash-lite"
@@ -177,18 +129,6 @@
     "sentence_az": "İbrahim atası ilə birlikdə gözəl dəniz sahilində əyləşir.",
     "topic": "coğrafiya",
     "created_at": "2026-12-26T21:33:06.446Z",
-    "model": "gemini-3.5-flash-lite"
-  },
-  {
-    "word_ar": "اَنْتَظَرَ",
-    "word_plain": "انتظر",
-    "pos": "feil",
-    "root": "ن-ت-ظ-ر",
-    "word_az": "gözləmək",
-    "sentence_ar": "اَنْتَظَرَ يُوسُفُ الْقِطَارَ فِي الْمَحَطَّةِ بِهُدُوءٍ وَصَبْرٍ",
-    "sentence_az": "Yusif stansiyada qatarı sakitlik və səbrlə gözlədi.",
-    "topic": "vaxt",
-    "created_at": "2026-12-26T21:33:32.322Z",
     "model": "gemini-3.5-flash-lite"
   },
   {
@@ -232,9 +172,9 @@
     "word_plain": "طهارة",
     "pos": "isim",
     "root": "ط-ه-ر",
-    "word_az": "təmizlik",
+    "word_az": "paklıq",
     "sentence_ar": "الطَّهَارَةُ شَرْطٌ أَسَاسِيٌّ لِصِحَّةِ الْإِنْسَانِ فِي حَيَاتِهِ الْيَوْمِيَّةِ",
-    "sentence_az": "Təmizlik insanın gündəlik həyatında sağlamlığın əsas şərtidir.",
+    "sentence_az": "Paklıq insanın gündəlik həyatında sağlamlığın əsas şərtidir.",
     "topic": "təmizlik",
     "created_at": "2026-12-26T21:34:24.582Z",
     "model": "gemini-3.5-flash-lite"
@@ -315,7 +255,7 @@
     "word_ar": "اِسْتَفَادَ",
     "word_plain": "استفاد",
     "pos": "feil",
-    "root": "ف-و-د",
+    "root": "ف-ي-د",
     "word_az": "bəhrələnmək",
     "sentence_ar": "اِسْتَفَادَ الطَّالِبُ كَثِيرًا مِنَ الْكُتُبِ الْعِلْمِيَّةِ فِي الْمَكْتَبَةِ",
     "sentence_az": "Tələbə kitabxanadakı elmi kitablardan çox bəhrələndi.",

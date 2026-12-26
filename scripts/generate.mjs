@@ -11,12 +11,11 @@ import {
 
 const API_KEY = (process.env.GEMINI_API_KEY || "").trim();
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+// Yalnız güclü modellər: flash-lite modelləri səhv yazılış və səhv məna verirdi.
 const MODELS = (process.env.MODELS || [
-  "gemini-3.5-flash-lite",
-  "gemini-3.1-flash-lite",
   "gemini-3-flash-preview",
-  "gemini-3.8-flash",
   "gemini-3.6-flash",
+  "gemini-3.8-flash",
 ].join(",")).split(",").map((s) => s.trim()).filter(Boolean);
 
 const MAX_ITEMS = Number(process.env.MAX_ITEMS || 0); // 0 = limitsiz (kvota bitənədək)
@@ -185,28 +184,24 @@ function retryDelayMs(body, fallback) {
   return fallback;
 }
 
-const noThinkingConfig = new Set();
-
-async function callModel(model, prompt) {
+async function callModel(model, prompt, system = SYSTEM_RULES, schema = RESPONSE_SCHEMA) {
   const body = {
-    systemInstruction: { parts: [{ text: SYSTEM_RULES }] },
+    systemInstruction: { parts: [{ text: system }] },
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: {
       temperature: 0.4,
       responseMimeType: "application/json",
-      responseSchema: RESPONSE_SCHEMA,
+      responseSchema: schema,
       maxOutputTokens: 8192,
     },
   };
-  // Düşünmə səviyyəsini minimuma endirmək cavabı sürətləndirir və kvotaya qənaət edir.
-  if (!noThinkingConfig.has(model)) body.generationConfig.thinkingConfig = { thinkingLevel: "minimal" };
   let res;
   try {
     res = await fetch(`${API_BASE}/${model}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(Number(process.env.REQUEST_TIMEOUT_SECONDS || 100) * 1000),
+      signal: AbortSignal.timeout(Number(process.env.REQUEST_TIMEOUT_SECONDS || 240) * 1000),
     });
   } catch (e) {
     return { kind: "transient", message: "şəbəkə: " + e.message };
@@ -221,10 +216,6 @@ async function callModel(model, prompt) {
   if (res.status === 404) return { kind: "unavailable", message: json?.error?.message?.slice(0, 300) };
   if (res.status === 400 && /API key|API_KEY_INVALID/i.test(text)) return { kind: "auth", message: json?.error?.message?.slice(0, 200) };
   if (res.status === 403) return { kind: "auth", message: json?.error?.message?.slice(0, 200) };
-  if (res.status === 400 && /thinking/i.test(text) && !noThinkingConfig.has(model)) {
-    noThinkingConfig.add(model);
-    return callModel(model, prompt);
-  }
   if (res.status >= 500) return { kind: "transient", message: `HTTP ${res.status} ` + (json?.error?.message || "").slice(0, 200) };
   if (!res.ok) return { kind: "transient", message: `HTTP ${res.status} ` + text.slice(0, 200) };
   const cand = json?.candidates?.[0];
@@ -237,6 +228,45 @@ async function callModel(model, prompt) {
   } catch {
     return { kind: "bad", message: "JSON oxunmadı" };
   }
+}
+
+
+// ---------- 3-cü mərhələ: müstəqil yoxlama ----------
+const VERIFY_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    approved: { type: "BOOLEAN" },
+    confidence: { type: "INTEGER" },
+    issues: { type: "ARRAY", items: { type: "STRING" } },
+  },
+  required: ["approved", "confidence", "issues"],
+  propertyOrdering: ["approved", "confidence", "issues"],
+};
+
+const VERIFY_RULES = `Sən ərəb dili nəhv və sərf üzrə çox ciddi alim, Azərbaycan dili üzrə dəqiq tərcüməçi və İslami əxlaq üzrə yoxlayıcısan.
+Sənə bir ərəb sözü və bir cümlə, onların Azərbaycan tərcümələri və kök verilir. Heç nəyi düzəltmə, yalnız yoxla.
+Aşağıdakı 7 meyarı ayrı-ayrılıqda, hər hərfi və hər hərəkəni nəzərdən keçirərək yoxla:
+1. Hər sözün ərəbcə yazılışı tam düzgündür, heç bir hərf səhvi yoxdur.
+2. Mətn tam fəsahətli ərəbcədir (fusha), ləhcə sözü yoxdur.
+3. Hərəkələr və irab 100% düzgündür (hal sonluqları, şəddə, sukun, şəmsi/qəməri hərflər, tənvin).
+4. root sahəsi word_ar sözünün dəqiq köküdür.
+5. word_az sözün 100% dəqiq və təbii Azərbaycan tərcüməsidir; pos nitq hissəsi düzgündür.
+6. sentence_az cümlənin 100% dəqiq və təbii Azərbaycan tərcüməsidir; Azərbaycan mətnində "yar" + "at" / "yar" + "ad" köklü söz yoxdur.
+7. Məzmun İslami/sələf əxlaqına 100% uyğundur: naməhrəm səhnə, musiqi, nalayiq məzmun yoxdur; ad varsa yalnız ərəb/İslam adıdır.
+
+Cavabı yalnız JSON kimi qaytar: {"approved": boolean, "confidence": 0-100 tam ədəd, "issues": [səbəblər]}.
+approved yalnız 7 meyarın HAMISI tam ödənildikdə true olsun. Ən kiçik şübhə varsa approved=false et və confidence 100-dən aşağı olsun.
+confidence sənin qərarına olan əminliyindir; issues boş massiv yalnız heç bir problem olmadıqda olsun.`;
+
+function verifyPrompt(item) {
+  const fields = ["word_ar", "word_plain", "pos", "root", "word_az", "sentence_ar", "sentence_az", "topic"];
+  const obj = {};
+  for (const f of fields) obj[f] = item[f];
+  return "Bu elementi 7 meyar üzrə yoxla:\n" + JSON.stringify(obj, null, 2);
+}
+
+function verificationPassed(v) {
+  return !!v && v.approved === true && v.confidence === 100 && Array.isArray(v.issues) && v.issues.length === 0;
 }
 
 // ---------- əsas dövr ----------
@@ -320,7 +350,39 @@ async function main() {
       if (typeof item.word_ar === "string") item.word_ar = restoreArticleSukun(item.word_ar);
       if (typeof item.sentence_ar === "string") item.sentence_ar = restoreArticleSukun(item.sentence_ar);
       const v = validateItem(item, known);
+      let verified = false;
       if (v.ok) {
+        // Müstəqil yoxlama sorğusu
+        await sleep(PACE_SECONDS * 1000);
+        let vr = null;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          requests++;
+          vr = await callModel(model, verifyPrompt(item), VERIFY_RULES, VERIFY_SCHEMA);
+          if (vr.kind === "rate" || vr.kind === "transient") {
+            log(`${model}: yoxlama sorğusu ${vr.kind} (${attempt}) — ${vr.message || ""}`);
+            await sleep(Math.min(15000 * attempt, 60000));
+            continue;
+          }
+          break;
+        }
+        if (!vr || vr.kind !== "ok") {
+          if (vr && vr.kind === "daily") { log(`${model}: günlük kvota bitib (yoxlama)`); exhausted.add(model); }
+          else if (vr && vr.kind === "auth") { console.error("API açarı qəbul edilmədi"); stopReason = "API açarı xətası"; }
+          consecutiveRejects++;
+          log(`- yoxlanmadı: ${item.word_ar} — ${vr ? vr.kind + " " + (vr.message || "") : "cavab yoxdur"}`);
+          if (stopReason) break;
+          continue;
+        }
+        const verdict = vr.item || {};
+        verified = verificationPassed(verdict);
+        if (!verified) {
+          consecutiveRejects++;
+          if (item.word_plain) rejectedRecent.push(String(item.word_plain));
+          log(`- yoxlayıcı rədd etdi: ${item.word_ar} — approved=${verdict.approved} confidence=${verdict.confidence} issues=${JSON.stringify(verdict.issues || [])}`);
+          continue;
+        }
+      }
+      if (v.ok && verified) {
         const saved = {
           word_ar: item.word_ar,
           word_plain: item.word_plain,
@@ -340,7 +402,7 @@ async function main() {
         sinceCommit++;
         consecutiveRejects = 0;
         saveAll(items);
-        log(`+ [${accepted}] ${saved.word_ar} — ${saved.word_az} | ${saved.sentence_ar} | ${saved.sentence_az} (${model})`);
+        log(`+ [${accepted}] (yoxlandı 100) ${saved.word_ar} — ${saved.word_az} | ${saved.sentence_ar} | ${saved.sentence_az} (${model})`);
         if (sinceCommit >= COMMIT_EVERY) { commitAndPush(`${items.length} element`); sinceCommit = 0; }
       } else {
         consecutiveRejects++;

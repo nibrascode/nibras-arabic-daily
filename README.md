@@ -3,8 +3,8 @@
 Bu repo Google AI Studio (Gemini) API ilə hər gün **1 sorğuda 1 ərəb sözü + 1 cümlə** hazırlayır və nəticələri burada toplayır. Hər söz və cümlə tam hərəkəlidir, Azərbaycan tərcüməsi ilə birlikdə saxlanılır. Günlük pulsuz kvota bitənə qədər sistem dayanmadan işləyir.
 
 <!-- STATS:START -->
-- Hazır söz + cümlə sayı: **34**
-- Son yenilənmə: **27.12.2026 01:41 (Bakı vaxtı)**
+- Hazır söz + cümlə sayı: **29**
+- Son yenilənmə: **27.12.2026 02:52 (Bakı vaxtı)**
 - Son əlavə: **خَاشِعاً** — müti şəkildə
 <!-- STATS:END -->
 
@@ -14,12 +14,22 @@ Bu repo Google AI Studio (Gemini) API ilə hər gün **1 sorğuda 1 ərəb söz�
 | --- | --- |
 | `data/words-sentences.json` | Hazırlanmış bütün söz + cümlələr (JSON massiv) |
 | `data/words-sentences.jsonl` | Eyni məlumat, hər sətirdə bir JSON obyekt |
-| `data/existing-seed-words.json` | Nibras Arabic tətbiqində artıq olan sözlər (təkrarın qarşısını almaq üçün) |
+| `data/existing-seed-words.json` | Nibras Arabic tətbiqində artıq olan sözlər, `expansion.js` və `expansion-122.js` daxil (təkrarın qarşısını almaq üçün) |
 | `scripts/generate.mjs` | Gemini generatoru |
 | `scripts/validate.mjs` | Proqram yoxlayıcısı (generator və Colab dəftəri üçün ortaq) |
 | `scripts/build-seed.mjs` | Seed siyahısını yeniləmək üçün |
 | `.github/workflows/daily-arabic.yml` | Günlük avtomatik iş |
 | `Nibras_Arabic_Qwen25_Colab.ipynb` | Colab Pro-da Qwen 2.5 ilə eyni işi görən dəftər |
+
+## Dəqiqlik birinci: 3 mərhələli yoxlama
+
+Əsas məqsəd say deyil, **100% dəqiqlikdir**. Hər element bazaya yalnız üç mərhələnin hamısından keçdikdən sonra yazılır:
+
+1. **Hazırlama:** güclü Gemini modeli (düşünmə rejimi məhdudlaşdırılmadan) 1 sorğuda 1 söz + 1 cümlə hazırlayır.
+2. **Proqram yoxlaması (`scripts/validate.mjs`):** sahələr, tam hərəkə, hərəkə ardıcıllığı, sözün cümlədə işlənməsi, kökün sözə uyğunluğu, təkrar, əcnəbi adlar, əxlaq və qadağan sözlər.
+3. **Müstəqil yoxlama:** eyni element ayrıca sorğu ilə ciddi nəhv/sərf alimi, Azərbaycan tərcüməçisi və əxlaq yoxlayıcısı roluna göndərilir. O, 7 meyarı yoxlayır: yazılış, fəsahət, hərəkə və irab, kök, sözün tərcüməsi, cümlənin tərcüməsi, əxlaq. Cavab: `{approved, confidence, issues}`.
+
+Element **yalnız** `approved === true && confidence === 100 && issues.length === 0` olduqda saxlanılır. Başqa hər cavab rədd edilir və jurnala yazılır.
 
 ## Hər elementin sahələri
 
@@ -41,7 +51,7 @@ GitHub Actions hər gün **08:15 UTC** (12:15 Bakı vaxtı) işə düşür — G
 
 API açarı yalnız GitHub Actions Secrets içində `GEMINI_API_KEY` adı ilə saxlanılır.
 
-Model sırası: `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3-flash-preview` → `gemini-3.8-flash` → `gemini-3.6-flash`. Bir modelin günlük kvotası bitəndə növbəti modelə keçir.
+Model sırası (yalnız güclü modellər): `gemini-3-flash-preview` → `gemini-3.6-flash` → `gemini-3.8-flash`. Bir modelin günlük kvotası bitəndə növbəti modelə keçir.
 
 ## Colab Pro — Qwen 2.5
 
@@ -49,7 +59,7 @@ Model sırası: `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-
 
 Birbaşa keçid: https://colab.research.google.com/github/nibrascode/nibras-arabic-daily/blob/main/Nibras_Arabic_Qwen25_Colab.ipynb
 
-Dəftər L4 / A100 GPU-da `Qwen/Qwen2.5-14B-Instruct`, kiçik T4 GPU-da `Qwen/Qwen2.5-7B-Instruct` modelini 4-bit yükləyir, eyni qaydalar və yoxlayıcı ilə işləyir və hər 20 elementdən bir `git pull --rebase` edib `main` budağına push edir. Push üçün Colab Secrets-ə `GITHUB_TOKEN` əlavə edin (və ya işə düşəndə daxil edin).
+Dəftər L4 / A100 GPU-da `Qwen/Qwen2.5-14B-Instruct`, kiçik T4 GPU-da `Qwen/Qwen2.5-7B-Instruct` modelini 4-bit yükləyir, eyni qaydalar, proqram yoxlayıcısı və müstəqil yoxlama mərhələsi ilə işləyir (yalnız approved = true, confidence = 100 və boş issues olduqda saxlayır) və hər 20 elementdən bir `git pull --rebase` edib `main` budağına push edir. Push üçün Colab Secrets-ə `GITHUB_TOKEN` əlavə edin (və ya işə düşəndə daxil edin).
 
 ## Yerli sınaq
 

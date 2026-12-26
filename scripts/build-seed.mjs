@@ -34,15 +34,25 @@ function add(w, origin) {
   if (!out.has(n)) out.set(n, { w: w.trim(), origin });
 }
 
-// Faylı işə salıb bütün qlobal massiv/obyektləri gəzir və tək ərəb sözlərini toplayır.
-function loadAll(file) {
-  const ctx = { window: {}, document: undefined };
-  vm.createContext(ctx);
+// Faylları eyni kontekstdə ardıcıl işə salır (expansion faylları əvvəlki massivlərə push edir)
+// və bütün qlobal massiv/obyektləri gəzib tək ərəb sözlərini toplayır.
+const ctx = { window: {}, document: undefined };
+vm.createContext(ctx);
+const SOURCE_FILES = ["words.js", "nouns.js", "verbs.js", "adjectives.js", "esyalar-data.js", "expansion.js", "expansion-122.js"]
+  .filter((f) => fs.existsSync(path.join(src, f)));
+for (const file of SOURCE_FILES) {
   const code = fs.readFileSync(path.join(src, file), "utf8");
   const names = [...code.matchAll(/^(?:const|let|var)\s+([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]);
   const tail = names.map((n) => "try{globalThis." + n + "=" + n + "}catch(e){}").join(";");
-  vm.runInContext(code + ";" + tail, ctx);
-  return ctx;
+  // expansion fayllarının push etdiyi, amma bu fayllarda təyin olunmayan massivlər üçün boş massiv
+  const pushed = [...code.matchAll(/([A-Za-z_$][\w$]*)\.push\(/g)].map((m) => m[1]);
+  const stubs = [...new Set(pushed)].map((n) => "try{" + n + "}catch(e){globalThis." + n + "=[]}").join(";");
+  try {
+    vm.runInContext(stubs + ";" + code + ";" + tail, ctx);
+  } catch (e) {
+    console.error(file + " oxunarkən xəta: " + e.message);
+    process.exit(1);
+  }
 }
 const ARABIC_WORD = /^[\u0621-\u0652\u0670\u0640\u0671]+$/;
 function walk(v, origin, depth = 0) {
@@ -54,26 +64,22 @@ function walk(v, origin, depth = 0) {
   }
   if (Array.isArray(v)) { for (const x of v) walk(x, origin, depth + 1); return; }
   if (typeof v === "object") {
-    // fellərdə yalnız baş söz və forma başlıqları; nümunə cümlələr çoxsözlü olduğu üçün onsuz da keçmir
     for (const [k, x] of Object.entries(v)) {
       if (k === "examples" || k === "example") continue;
       walk(x, origin, depth + 1);
     }
   }
 }
-for (const file of ["words.js", "nouns.js", "verbs.js", "adjectives.js", "esyalar-data.js"]) {
-  const ctx = loadAll(file);
-  for (const [k, v] of Object.entries(ctx)) {
-    if (k === "window") continue;
-    walk(v, file);
-  }
-  if (ctx.window) walk(ctx.window, file);
+for (const [k, v] of Object.entries(ctx)) {
+  if (k === "window") continue;
+  walk(v, k);
 }
+if (ctx.window) walk(ctx.window, "window");
 
 const list = [...out.keys()].sort();
 fs.mkdirSync("data", { recursive: true });
 fs.writeFileSync("data/existing-seed-words.json", JSON.stringify({
-  source: "nibrascode/arabic www/{words,nouns,verbs,adjectives,esyalar-data}.js",
+  source: "nibrascode/arabic www/" + SOURCE_FILES.join(", "),
   normalization: "hərəkəsiz, əlif/yə/tə mərbutə vahidləşdirilmiş, tək sözlər",
   count: list.length,
   words: list,
