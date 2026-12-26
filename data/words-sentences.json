@@ -274,5 +274,53 @@
     "topic": "hava və fəsillər",
     "created_at": "2026-12-26T21:28:57.179Z",
     "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "word_ar": "مُبَكِّراً",
+    "word_plain": "مبكرا",
+    "pos": "zərf",
+    "root": "ب-ك-ر",
+    "word_az": "vaxtından əvvəl",
+    "sentence_ar": "يَسْتَيْقِظُ خَالِدٌ مُبَكِّراً كُلَّ يَوْمٍ لِقِرَاءَةِ الْقُرْآنِ",
+    "sentence_az": "Xalid hər gün Qurani-Kərim oxumaq üçün vaxtından əvvəl oyanır.",
+    "topic": "vaxt",
+    "created_at": "2026-12-26T21:29:03.727Z",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "word_ar": "تَعَاوَنَ",
+    "word_plain": "تعاون",
+    "pos": "feil",
+    "root": "ع-و-ن",
+    "word_az": "yardımlaşmaq",
+    "sentence_ar": "تَعَاوَنَ الصَّدِيقَانِ عَلَى حِفْظِ القُرْآنِ الكَرِيمِ فِي المَسْجِدِ.",
+    "sentence_az": "İki dost məsciddə Kərim Quranı əzbərləmək üçün yardımlaşdılar.",
+    "topic": "dostluq",
+    "created_at": "2026-12-26T21:29:17.343Z",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "word_ar": "جِوَارٌ",
+    "word_plain": "جوار",
+    "pos": "isim",
+    "root": "ج-و-ر",
+    "word_az": "qonşuluq",
+    "sentence_ar": "حَقَّقَ التَّعَاوُنُ بَيْنَ السُّكَّانِ حَيَاةً طَيِّبَةً فِي جِوَارِ المَسْجِدِ",
+    "sentence_az": "Sakinlər arasındakı qarşılıqlı yardım məscidin qonşuluğunda gözəl həyat əmələ gətirdi.",
+    "topic": "qonşuluq",
+    "created_at": "2026-12-26T21:29:23.077Z",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "word_ar": "تَقَرَّبَ",
+    "word_plain": "تقرب",
+    "pos": "feil",
+    "root": "ق-ر-ب",
+    "word_az": "yaxınlaşmaq",
+    "sentence_ar": "يَتَقَرَّبُ الْمُسْلِمُ إِلَى رَبِّهِ بِالْعَمَلِ الصَّالِحِ وَالدُّعَاءِ.",
+    "sentence_az": "Müsəlman saleh əməl və dua ilə Rəbbinə yaxınlaşır.",
+    "topic": "ibadət",
+    "created_at": "2026-12-26T21:29:35.589Z",
+    "model": "gemini-3.5-flash-lite"
   }
 ]
