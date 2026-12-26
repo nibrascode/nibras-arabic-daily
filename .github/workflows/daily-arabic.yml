@@ -1,0 +1,62 @@
+name: Daily Arabic
+
+on:
+  schedule:
+    # 08:15 UTC = 12:15 Bakı — Sakit okean gecə yarısından (kvota yenilənməsi) sonra
+    - cron: "15 8 * * *"
+    # 20:15 UTC = 00:15 Bakı — qalan kvota olarsa ehtiyat iş
+    - cron: "15 20 * * *"
+  workflow_dispatch:
+    inputs:
+      max_items:
+        description: "Maksimum yeni element sayı (0 = günlük kvota bitənədək)"
+        required: false
+        default: "0"
+
+concurrency:
+  group: daily-arabic
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Reponu götür
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Git kimliyi
+        run: |
+          git config user.name "Nibras Code"
+          git config user.email "nibrascode@gmail.com"
+
+      - name: Söz və cümlələri hazırla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUTO_COMMIT: "1"
+          MAX_ITEMS: ${{ github.event.inputs.max_items || '0' }}
+          MAX_RUNTIME_MINUTES: "320"
+        run: node scripts/generate.mjs
+
+      - name: Qalan dəyişiklikləri göndər
+        if: always()
+        run: |
+          git config user.name "Nibras Code"
+          git config user.email "nibrascode@gmail.com"
+          git add data README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Gündəlik söz və cümlələr: yekun"
+          fi
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true

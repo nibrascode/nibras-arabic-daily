@@ -1,0 +1,38 @@
+[
+  {
+    "word_ar": "مَجَّانًا",
+    "word_plain": "مجانا",
+    "pos": "zərf",
+    "root": "م-ج-ن",
+    "word_az": "pulsuz",
+    "sentence_ar": "يُقَدِّمُ التَّاجِرُ الصَّالِحُ بَعْضَ الْبَضَائِعِ لِلْفُقَرَاءِ مَجَّانًا.",
+    "sentence_az": "Yaxşı tacir bəzi malları fağırlara pulsuz təqdim edir.",
+    "topic": "ticarət",
+    "created_at": "2026-12-26T21:10:17.266Z",
+    "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "مِهْنَةٌ",
+    "word_plain": "مهنة",
+    "pos": "isim",
+    "root": "م-ه-ن",
+    "word_az": "peşə",
+    "sentence_ar": "اخْتَارَ خَالِدٌ مِهْنَةَ التَّدْرِيسِ لِيَنْفَعَ أَبْنَاءَ وَطَنِهِ.",
+    "sentence_az": "Xalid vətəninin övladlarına fayda vermək üçün müəllimlik peşəsini seçdi.",
+    "topic": "iş",
+    "created_at": "2026-12-26T21:21:10.949Z",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "word_ar": "نَشَاطٌ",
+    "word_plain": "نشاط",
+    "pos": "isim",
+    "root": "ن-ش-ط",
+    "word_az": "fəallıq",
+    "sentence_ar": "يُسَاعِدُ النَّشَاطُ الْيَوْمِيُّ عَلَى حِفْظِ الصِّحَّةِ وَالْعَافِيَةِ الدَّائِمَةِ",
+    "sentence_az": "Gündəlik fəallıq daimi sağlamlığı və afiyyəti qorumağa kömək edir",
+    "topic": "sağlamlıq",
+    "created_at": "2026-12-26T21:23:10.229Z",
+    "model": "gemini-3.5-flash-lite"
+  }
+]
