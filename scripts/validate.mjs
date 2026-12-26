@@ -25,6 +25,75 @@ export function normalizeArabic(s) {
     .trim();
 }
 
+
+const SUN_LETTERS = new Set([...'تثدذرزسشصضطظلن']);
+// Hər samit hərfin hərəkəsi (və ya sukunu) yazılmalıdır. İstisnalar: uzun sait ا/ى/آ,
+// uzun saitdən əvvəlki hərf, şəmsi ل, sonda dayanma halı, hərəkəsiz uzun sait و/ي.
+export function missingHarakat(text) {
+  const bad = [];
+  const MARK = /[\u064B-\u0652\u0670]/;
+  const LETTER = /[\u0621-\u064A\u0671]/;
+  for (const rawTok of String(text).split(/\s+/)) {
+    const tok = rawTok.replace(/^[^\u0621-\u064A\u0671]+|[^\u0621-\u064A\u0671\u064B-\u0652\u0670]+$/g, "");
+    const chars = [...tok.normalize("NFC")];
+    const idx = chars.map((c, i) => (LETTER.test(c) ? i : -1)).filter((i) => i >= 0);
+    for (let k = 0; k < idx.length; k++) {
+      const i = idx[k];
+      const c = chars[i];
+      let marks = "";
+      for (let j = i + 1; j < chars.length && MARK.test(chars[j]); j++) marks += chars[j];
+      if (/[\u064B-\u0650\u0652]/.test(marks)) continue;
+      const prev = k > 0 ? chars[idx[k - 1]] : null;
+      const next = k + 1 < idx.length ? chars[idx[k + 1]] : null;
+      if ("اىآٱ".includes(c)) continue;
+      if (c === "ل" && (prev === "ا" || prev === "ٱ") && next && SUN_LETTERS.has(next)) continue;
+      if (next && "اويى".includes(next)) {
+        let nm = "";
+        const ni = idx[k + 1];
+        for (let j = ni + 1; j < chars.length && MARK.test(chars[j]); j++) nm += chars[j];
+        if (next === "ا" || next === "ى" || !/[\u064B-\u0650\u0652]/.test(nm)) continue;
+      }
+      if ((c === "و" || c === "ي") && !marks) continue;
+      if (next === null) continue;
+      bad.push(tok);
+    }
+  }
+  return bad;
+}
+
+// Kök hərfləri sözün içində ardıcıl (zəif hərflər bir-birini əvəz edə bilər) olmalıdır.
+const ROOT_AUGMENT_LETTERS = new Set(["ا", "ت", "ط", "د", "س", "ن", "م", "ي", "و", "ء"]);
+export function rootMatchesWord(root, word) {
+  const rl = normalizeArabic(String(root || "").replace(/[-\s]/g, "")).split("");
+  const w = normalizeArabic(word);
+  if (rl.length < 3) return false;
+  const weak = new Set(["ا", "و", "ي", "ء"]);
+  const eq = (a, b) => a === b || (weak.has(a) && weak.has(b));
+  for (let start = 0; start < w.length; start++) {
+    if (!eq(w[start], rl[0])) continue;
+    let idx = start, ok = true;
+    for (let r = 1; r < rl.length; r++) {
+      let found = -1;
+      for (let j = idx + 1; j < w.length; j++) if (eq(w[j], rl[r])) { found = j; break; }
+      if (found < 0) { ok = false; break; }
+      for (let j = idx + 1; j < found; j++) {
+        if (!ROOT_AUGMENT_LETTERS.has(w[j]) && !weak.has(w[j])) { ok = false; break; }
+      }
+      if (!ok) break;
+      idx = found;
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+// Təriflik ədatının qəməri ل hərfinə düşmüş sukunu bərpa edir (məs. المَسْجِد → الْمَسْجِد).
+const MOON_LETTERS = new Set([..."ءأإآابجحخعغفقكمهوي"]);
+export function restoreArticleSukun(text) {
+  return String(text).replace(/(^|[\s\u060C\u061B(])([وفبكل]?[\u0627\u0622])ل(?![\u064B-\u0652\u0670])([\u0621-\u064A])/g,
+    (m, pre, alef, next) => (MOON_LETTERS.has(next) ? pre + alef + "ل\u0652" + next : m));
+}
+
 export const POS_VALUES = ["isim", "feil", "sifət", "zərf"];
 export const REQUIRED_FIELDS = [
   "word_ar", "word_plain", "pos", "root", "word_az",
@@ -198,6 +267,10 @@ export function validateItem(item, known = new Set()) {
   if (harakatRatio(word) < 0.6) reasons.push("word_ar hərəkələri natamamdır");
   if (!ARABIC_LETTER.test(sent)) reasons.push("sentence_ar ərəbcə deyil");
   if (harakatRatio(sent) < 0.6) reasons.push("sentence_ar hərəkələri natamamdır");
+  const missW = missingHarakat(word);
+  if (missW.length) reasons.push("word_ar hərəkələri natamamdır");
+  const missS = missingHarakat(sent);
+  if (missS.length) reasons.push("sentence_ar hərəkəsi çatışmayan söz: " + [...new Set(missS)].join(" "));
 
   // Nitq hissəsi
   if (!POS_VALUES.includes(item.pos.trim())) reasons.push("pos yanlışdır: " + item.pos);
@@ -205,6 +278,7 @@ export function validateItem(item, known = new Set()) {
   // Kök
   const root = item.root.trim();
   if (!/^[\u0621-\u064A](-[\u0621-\u064A]){2,3}$/.test(root)) reasons.push("root formatı yanlışdır: " + root);
+  else if (!rootMatchesWord(root, plain)) reasons.push("root sözə uyğun deyil: " + root);
 
   // Cümlə uzunluğu
   const wc = sent.split(/\s+/).filter((t) => ARABIC_LETTER.test(t)).length;
@@ -274,6 +348,17 @@ export function validateItem(item, known = new Set()) {
     }
     const hit = azToks.some((t) => t === b || (b.length >= 4 && t.startsWith(b) && t.length <= b.length + 6));
     if (hit) reasons.push("əxlaqa zidd/qadağan söz: " + b);
+  }
+
+  // Ləhcə sözləri və məlum səhv yazılışlar
+  const plainNorm = normalizeArabic(plain);
+  if (["سفريه"].includes(plainNorm)) reasons.push("ləhcə sözü: " + plain);
+  const sentPlain = stripHarakat(sent);
+  for (const badWord of ["المتكبة", "المحاجير", "المحاجير", "يكلم ", "الباحث ", "المركز "]) {
+    if ((" " + sentPlain + " ").includes(" " + badWord.trim() + " ") || (" " + sentPlain).includes(" " + badWord)) {
+      if (badWord.trim() === "الباحث" && /الْبَاحِث/.test(sent)) continue;
+      reasons.push("səhv yazılış: " + badWord.trim());
+    }
   }
 
   // Təkrar

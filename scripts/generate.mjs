@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import {
-  ROOT, normalizeArabic, validateItem, loadKnownWords, loadGenerated,
+  ROOT, normalizeArabic, restoreArticleSukun, validateItem, loadKnownWords, loadGenerated,
 } from "./validate.mjs";
 
 const API_KEY = (process.env.GEMINI_API_KEY || "").trim();
@@ -317,6 +317,8 @@ async function main() {
     } else {
       const item = r.item || {};
       for (const k of Object.keys(item)) if (typeof item[k] === "string") item[k] = item[k].trim();
+      if (typeof item.word_ar === "string") item.word_ar = restoreArticleSukun(item.word_ar);
+      if (typeof item.sentence_ar === "string") item.sentence_ar = restoreArticleSukun(item.sentence_ar);
       const v = validateItem(item, known);
       if (v.ok) {
         const saved = {
