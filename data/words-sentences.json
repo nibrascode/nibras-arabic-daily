@@ -346,5 +346,41 @@
     "topic": "ibadət",
     "created_at": "2026-12-26T21:40:34.318Z",
     "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "word_ar": "تَجْرِبَةٌ",
+    "word_plain": "تجربة",
+    "pos": "isim",
+    "root": "ج-ر-ب",
+    "word_az": "təcrübə",
+    "sentence_ar": "أَجْرَى الطَّالِبُ تَجْرِبَةً عِلْمِيَّةً فِي مُخْتَبَرِ الْمَدْرَسَةِ هَذَا الْيَوْمَ.",
+    "sentence_az": "Şagird bu gün məktəb laboratoriyasında elmi bir təcrübə apardı.",
+    "topic": "Elm",
+    "created_at": "2026-12-26T22:53:25.818Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "مُتَرَابِطٌ",
+    "word_plain": "مترابط",
+    "pos": "sifət",
+    "root": "ر-ب-ط",
+    "word_az": "sıx bağlı",
+    "sentence_ar": "تَجْتَمِعُ عَائِلَةُ إِبْرَاهِيمَ كُلَّ يَوْمٍ لِأَنَّهُمْ أُسْرَةٌ مُتَرَابِطَةٌ جِدًّا وَمُتَحَابَّةٌ.",
+    "sentence_az": "İbrahimin ailəsi hər gün toplaşır, çünki onlar çox sıx bağlı və mehriban bir ailədir.",
+    "topic": "ailə",
+    "created_at": "2026-12-26T22:53:47.873Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "تَوَاضُعًا",
+    "word_plain": "تواضعا",
+    "pos": "zərf",
+    "root": "و-ض-ع",
+    "word_az": "təvazökarlıqla",
+    "sentence_ar": "جَلَسَ زَيْدٌ أَمَامَ مُعَلِّمِهِ تَوَاضُعًا وَاسْتَمَعَ إِلَى نَصَائِحِهِ بِاهْتِمَامٍ.",
+    "sentence_az": "Zeyd müəlliminin qarşısında təvazökarlıqla oturdu və onun nəsihətlərini diqqətlə dinlədi.",
+    "topic": "əxlaq",
+    "created_at": "2026-12-26T22:54:26.506Z",
+    "model": "gemini-3-flash-preview"
   }
 ]
