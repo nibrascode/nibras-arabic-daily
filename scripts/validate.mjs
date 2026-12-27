@@ -46,7 +46,7 @@ export function missingHarakat(text) {
       const prev = k > 0 ? chars[idx[k - 1]] : null;
       const next = k + 1 < idx.length ? chars[idx[k + 1]] : null;
       if ("اىآٱ".includes(c)) continue;
-      if (c === "ل" && (prev === "ا" || prev === "ٱ") && next && SUN_LETTERS.has(next)) continue;
+      if (c === "ل" && (prev === "ا" || prev === "ٱ" || (prev === "ل" && k === 1)) && next && SUN_LETTERS.has(next)) continue;
       if (next && "اويى".includes(next)) {
         let nm = "";
         const ni = idx[k + 1];
@@ -69,12 +69,16 @@ export function rootMatchesWord(root, word) {
   if (rl.length < 3) return false;
   const weak = new Set(["ا", "و", "ي", "ء"]);
   const eq = (a, b) => a === b || (weak.has(a) && weak.has(b));
+  const candidates = [rl];
+  // Müzaəf (qoşa samitli) köklər: məs. ب-ر-ر → بَارٌّ, ق-ر-ر → قَارَّةٌ (şəddə ilə tək hərf yazılır).
+  if (rl.length === 3 && rl[1] === rl[2]) candidates.push([rl[0], rl[1]]);
+  for (const seq of candidates) {
   for (let start = 0; start < w.length; start++) {
-    if (!eq(w[start], rl[0])) continue;
+    if (!eq(w[start], seq[0])) continue;
     let idx = start, ok = true;
-    for (let r = 1; r < rl.length; r++) {
+    for (let r = 1; r < seq.length; r++) {
       let found = -1;
-      for (let j = idx + 1; j < w.length; j++) if (eq(w[j], rl[r])) { found = j; break; }
+      for (let j = idx + 1; j < w.length; j++) if (eq(w[j], seq[r])) { found = j; break; }
       if (found < 0) { ok = false; break; }
       for (let j = idx + 1; j < found; j++) {
         if (!ROOT_AUGMENT_LETTERS.has(w[j]) && !weak.has(w[j])) { ok = false; break; }
@@ -83,6 +87,7 @@ export function rootMatchesWord(root, word) {
       idx = found;
     }
     if (ok) return true;
+  }
   }
   return false;
 }
@@ -365,6 +370,7 @@ export function validateItem(item, known = new Set()) {
   for (const badWord of ["المتكبة", "المحاجير", "يكلم", "الباحث", "المركز", "نفيعة", "مركِض", "كابر", "الحقيلة", "سبوع"]) {
     if ((" " + sentPlain + " ").includes(" " + badWord.trim() + " ") || (" " + sentPlain).includes(" " + badWord)) {
       if (badWord.trim() === "الباحث" && /الْبَاحِث/.test(sent)) continue;
+      if (badWord.trim() === "المركز" && /الْمَرْكَز/.test(sent)) continue;
       reasons.push("səhv yazılış: " + badWord.trim());
     }
   }
