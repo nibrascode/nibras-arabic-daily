@@ -562,5 +562,17 @@
     "topic": "vaxt",
     "created_at": "2026-12-27T15:25:39.286Z",
     "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "مُشَوِّقٌ",
+    "word_plain": "مشوق",
+    "pos": "sifət",
+    "root": "ش-و-ق",
+    "word_az": "maraqlı",
+    "sentence_ar": "قَرَأَ إِبْرَاهِيمُ كِتَابًا مُشَوِّقًا عَنْ تَارِيخِ الْعُلُومِ فِي الْمَكْتَبَةِ الْعَامَّةِ.",
+    "sentence_az": "İbrahim ictimai kitabxanada elmlər tarixi haqqında maraqlı bir kitab oxudu.",
+    "topic": "Kitab və oxu",
+    "created_at": "2026-12-28T00:00:03.905Z",
+    "model": "gemini-3.6-flash"
   }
 ]
