@@ -574,5 +574,113 @@
     "topic": "Kitab və oxu",
     "created_at": "2026-12-28T00:00:03.905Z",
     "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "مُعَامَلَةٌ",
+    "word_plain": "معاملة",
+    "pos": "isim",
+    "root": "ع-م-ل",
+    "word_az": "rəftar",
+    "sentence_ar": "يَجِبُ عَلَى الْمُسْلِمِ حُسْنُ الْمُعَامَلَةِ مَعَ جِيرَانِهِ فِي كُلِّ الْأَوْقَاتِ.",
+    "sentence_az": "Müsəlman hər zaman qonşuları ilə gözəl rəftar etməlidir.",
+    "topic": "qonşuluq",
+    "created_at": "2026-12-28T12:51:58.357Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "مُثَابَرَةٌ",
+    "word_plain": "مثابرة",
+    "pos": "isim",
+    "root": "ث-ب-ر",
+    "word_az": "Əzmkarlıq",
+    "sentence_ar": "يَتَطَلَّبُ النَّجَاحُ فِي تَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ مُثَابَرَةً وَصَبْرًا مُسْتَمِرًّا.",
+    "sentence_az": "Ərəb dilini öyrənməkdə uğur qazanmaq əzmkarlıq və davamlı səbir tələb edir.",
+    "topic": "Səbir",
+    "created_at": "2026-12-28T12:52:47.748Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "تَدْرِيجِيًّا",
+    "word_plain": "تدريجيا",
+    "pos": "zərf",
+    "root": "د-ر-ج",
+    "word_az": "tədricən",
+    "sentence_ar": "تَتَفَتَّحُ أَزْهَارُ الْحَدِيقَةِ تَدْرِيجِيًّا مَعَ بِدَايَةِ فَصْلِ الرَّبِيعِ الْجَمِيلِ.",
+    "sentence_az": "Gözəl bahar fəslinin başlanğıcı ilə bağçadakı çiçəklər tədricən açılır.",
+    "topic": "Təbiət",
+    "created_at": "2026-12-28T12:55:17.821Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "اِلْتَزَمَ",
+    "word_plain": "التزم",
+    "pos": "feil",
+    "root": "ل-ز-م",
+    "word_az": "riayət etmək",
+    "sentence_ar": "اِلْتَزَمَ يُوسُفُ بِالصِّدْقِ فِي كُلِّ قَوْلٍ وَفِعْلٍ مَعَ زُمَلَائِهِ.",
+    "sentence_az": "Yusif yoldaşları ilə hər sözündə və əməlində dürüstlüyə riayət etdi.",
+    "topic": "Əxlaq",
+    "created_at": "2026-12-28T12:56:00.138Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "عَالَجَ",
+    "word_plain": "عالج",
+    "pos": "feil",
+    "root": "ع-ل-ج",
+    "word_az": "müalicə etdi",
+    "sentence_ar": "عَالَجَ الطَّبِيبُ الْمَرِيضَ بِعِنَايَةٍ فَائِقَةٍ فِي الْمُسْتَشْفَى.",
+    "sentence_az": "Həkim xəstəxanada xəstəni yüksək diqqətlə müalicə etdi.",
+    "topic": "sağlamlıq",
+    "created_at": "2026-12-28T12:56:51.934Z",
+    "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "صَقْرٌ",
+    "word_plain": "صقر",
+    "pos": "isim",
+    "root": "ص-ق-ر",
+    "word_az": "şahin",
+    "sentence_ar": "يُحَلِّقُ الصَّقْرُ فِي السَّمَاءِ الْعَالِيَةِ لِلْبَحْثِ عَنْ فَرِيسَتِهِ.",
+    "sentence_az": "Şahin ovunu axtarmaq üçün uca səmada uçur.",
+    "topic": "heyvanlar",
+    "created_at": "2026-12-28T13:08:31.892Z",
+    "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "اِسْتَغْرَقَ",
+    "word_plain": "استغرق",
+    "pos": "feil",
+    "root": "غ-ر-ق",
+    "word_az": "çəkmək (vaxt almaq)",
+    "sentence_ar": "اِسْتَغْرَقَتِ الرِّحْلَةُ إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ خَمْسَ سَاعَاتٍ بِالْحَافِلَةِ.",
+    "sentence_az": "Mədinəyə səyahət avtobusla beş saat çəkdi.",
+    "topic": "Vaxt və səyahət",
+    "created_at": "2026-12-28T13:11:00.502Z",
+    "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "مُتَرْجِمٌ",
+    "word_plain": "مترجم",
+    "pos": "isim",
+    "root": "ت-ر-ج-م",
+    "word_az": "tərcüməçi",
+    "sentence_ar": "قَامَ الْمُتَرْجِمُ بِنَقْلِ النَّصِّ الْعِلْمِيِّ مِنَ اللُّغَةِ الْعَرَبِيَّةِ إِلَى اللُّغَةِ الْأَذَرْبَيْجَانِيَّةِ بِدِقَّةٍ.",
+    "sentence_az": "Tərcüməçi elmi mətni ərəb dilindən Azərbaycan dilinə dəqiqliklə tərcümə etdi.",
+    "topic": "Peşələr",
+    "created_at": "2026-12-28T13:12:36.318Z",
+    "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "مَخْطُوطَةٌ",
+    "word_plain": "مخطوطة",
+    "pos": "isim",
+    "root": "خ-ط-ط",
+    "word_az": "əlyazma",
+    "sentence_ar": "فَحَصَ الْبَاحِثُ مَخْطُوطَةً قَدِيمَةً فِي مَكْتَبَةِ الْمَدِينَةِ بِعِنَايَةٍ.",
+    "sentence_az": "Tədqiqatçı şəhər kitabxanasında qədim əlyazmanı diqqətlə araşdırdı.",
+    "topic": "Kitab və oxu",
+    "created_at": "2026-12-28T13:14:09.801Z",
+    "model": "gemini-3.6-flash"
   }
 ]
