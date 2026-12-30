@@ -1066,5 +1066,17 @@
     "topic": "səbir və mətanət",
     "created_at": "2026-12-30T10:59:20.684Z",
     "model": "gemini-3.8-flash"
+  },
+  {
+    "word_ar": "مَسَارٌ",
+    "word_plain": "مسار",
+    "pos": "isim",
+    "root": "س-ي-ر",
+    "word_az": "marşrut",
+    "sentence_ar": "غَيَّرَتِ الْحَافِلَةُ مَسَارَهَا بِسَبَبِ أَعْمَالِ الصِّيَانَةِ فِي الطَّرِيقِ الرَّئِيسِيِّ.",
+    "sentence_az": "Avtobus əsas yoldakı təmir işlərinə görə öz marşrutunu dəyişdi.",
+    "topic": "Nəqliyyat",
+    "created_at": "2026-12-30T16:10:30.924Z",
+    "model": "gemini-3-flash-preview"
   }
 ]
