@@ -329,13 +329,13 @@ async function main() {
       const n = (transientFails.get(model) || 0) + 1;
       transientFails.set(model, n);
       log(`${model}: ${r.kind} (${n}) — ${r.message || ""}`);
-      if (n >= 3) {
+      if (n >= 6) {
         // uzun müddət cavab verməyən modeli bu iş üçün kənara qoy
         exhausted.add(model);
         transientFails.set(model, 0);
         continue;
       }
-      const wait = r.kind === "rate" ? Math.max(r.wait || 0, 15000 * n) : 5000 * 2 ** (n - 1);
+      const wait = r.kind === "rate" ? Math.max(r.wait || 0, 15000 * n) : Math.min(60000, 10000 * 2 ** (n - 1));
       await sleep(Math.min(wait, 120000));
       continue;
     }
