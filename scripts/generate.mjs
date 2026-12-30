@@ -279,6 +279,15 @@ async function main() {
 
   const exhausted = new Set();
   const transientFails = new Map();
+  const cooldowns = new Map();
+  const cooldownCounts = new Map();
+  const modelStopReasons = new Map();
+  const cooldownMinutes = [5, 10, 15];
+  const stopModel = (model, reason) => {
+    exhausted.add(model);
+    cooldowns.delete(model);
+    modelStopReasons.set(model, reason);
+  };
   let modelIdx = 0;
   let accepted = 0;
   let sinceCommit = 0;
@@ -290,7 +299,7 @@ async function main() {
   const nextModel = () => {
     for (let i = 0; i < MODELS.length; i++) {
       const idx = (modelIdx + i) % MODELS.length;
-      if (!exhausted.has(MODELS[idx])) { modelIdx = idx; return MODELS[idx]; }
+      if (!exhausted.has(MODELS[idx]) && (cooldowns.get(MODELS[idx]) || 0) <= Date.now()) { modelIdx = idx; return MODELS[idx]; }
     }
     return null;
   };
@@ -302,7 +311,20 @@ async function main() {
     if (elapsedMinutes() >= MAX_RUNTIME_MINUTES) { stopReason = `maksimum iş vaxtı (${MAX_RUNTIME_MINUTES} dəq) bitdi`; break; }
     if (consecutiveRejects >= MAX_CONSECUTIVE_REJECTS) { stopReason = "ardıcıl çox sayda rədd cavabı"; break; }
     const model = nextModel();
-    if (!model) { stopReason = "bütün modellərin günlük kvotası bitdi"; break; }
+    if (!model) {
+      const waiting = MODELS.filter((m) => !exhausted.has(m) && cooldowns.has(m));
+      if (waiting.length) {
+        if (sinceCommit > 0) { commitAndPush(`${items.length} element`); sinceCommit = 0; }
+        const wait = Math.min(...waiting.map((m) => cooldowns.get(m))) - Date.now();
+        const remaining = MAX_RUNTIME_MINUTES * 60000 - (Date.now() - started);
+        await sleep(Math.max(1, Math.min(wait, remaining)));
+        continue;
+      }
+      stopReason = MODELS.every((m) => modelStopReasons.get(m) === "daily")
+        ? "bütün modellərin günlük kvotası bitdi"
+        : "bütün modellər dayandı (" + MODELS.map((m) => `${m}: ${modelStopReasons.get(m) || "unknown"}`).join(", ") + ")";
+      break;
+    }
 
     const topic = TOPICS[step % TOPICS.length];
     const level = LEVELS[Math.floor(step / TOPICS.length) % LEVELS.length];
@@ -317,12 +339,12 @@ async function main() {
     if (r.kind === "auth") { console.error("API açarı qəbul edilmədi:", r.message); stopReason = "API açarı xətası"; break; }
     if (r.kind === "daily") {
       log(`${model}: günlük kvota bitib`);
-      exhausted.add(model);
+      stopModel(model, "daily");
       continue;
     }
     if (r.kind === "unavailable") {
       log(`${model}: əlçatan deyil — ${r.message}`);
-      exhausted.add(model);
+      stopModel(model, "unavailable");
       continue;
     }
     if (r.kind === "rate" || r.kind === "transient") {
@@ -330,9 +352,22 @@ async function main() {
       transientFails.set(model, n);
       log(`${model}: ${r.kind} (${n}) — ${r.message || ""}`);
       if (n >= 6) {
-        // uzun müddət cavab verməyən modeli bu iş üçün kənara qoy
-        exhausted.add(model);
-        transientFails.set(model, 0);
+        // Müvəqqəti xətalardan sonra digər modellərə keç və bu modeli daha sonra yenidən sına.
+        const count = cooldownCounts.get(model) || 0;
+        if (count < cooldownMinutes.length) {
+          const minutes = cooldownMinutes[count];
+          cooldownCounts.set(model, count + 1);
+          const delay = Math.max(minutes * 60000, r.kind === "rate" ? (r.wait || 0) : 0);
+          cooldowns.set(model, Date.now() + delay);
+          // Fasilədən sonra ilk cəhd uğursuz olsa, ən çox 3 cəhd edilir.
+          transientFails.set(model, 3);
+          modelIdx = (modelIdx + 1) % MODELS.length;
+          log(`${model}: müvəqqəti fasilə, ${Math.ceil(delay / 60000)} dəqiqədən sonra yenidən sınanacaq (${count + 1}/${cooldownMinutes.length})`);
+        } else {
+          log(`${model}: təkrar cəhdlərdən sonra da cavab vermədi, bu iş üçün dayandırıldı`);
+          stopModel(model, "temporary errors");
+          transientFails.set(model, 0);
+        }
         continue;
       }
       const wait = r.kind === "rate" ? Math.max(r.wait || 0, 15000 * n) : Math.min(60000, 10000 * 2 ** (n - 1));
@@ -366,7 +401,7 @@ async function main() {
           break;
         }
         if (!vr || vr.kind !== "ok") {
-          if (vr && vr.kind === "daily") { log(`${model}: günlük kvota bitib (yoxlama)`); exhausted.add(model); }
+          if (vr && vr.kind === "daily") { log(`${model}: günlük kvota bitib (yoxlama)`); stopModel(model, "daily"); }
           else if (vr && vr.kind === "auth") { console.error("API açarı qəbul edilmədi"); stopReason = "API açarı xətası"; }
           consecutiveRejects++;
           log(`- yoxlanmadı: ${item.word_ar} — ${vr ? vr.kind + " " + (vr.message || "") : "cavab yoxdur"}`);
