@@ -3,9 +3,9 @@
 Bu repo Google AI Studio (Gemini) API ilə hər gün **1 sorğuda 1 ərəb sözü + 1 cümlə** hazırlayır və nəticələri burada toplayır. Hər söz və cümlə tam hərəkəlidir, Azərbaycan tərcüməsi ilə birlikdə saxlanılır. Günlük pulsuz kvota bitənə qədər sistem dayanmadan işləyir.
 
 <!-- STATS:START -->
-- Hazır söz + cümlə sayı: **74**
-- Son yenilənmə: **29.12.2026 21:00 (Bakı vaxtı)**
-- Son əlavə: **مُخْلِصٌ** — sədaqətli
+- Hazır söz + cümlə sayı: **77**
+- Son yenilənmə: **30.12.2026 05:30 (Bakı vaxtı)**
+- Son əlavə: **حَمِيمٌ** — yaxın
 <!-- STATS:END -->
 
 ## Fayllar

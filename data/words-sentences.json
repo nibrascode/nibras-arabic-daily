@@ -886,5 +886,41 @@
     "topic": "dostluq",
     "created_at": "2026-12-29T16:59:15.217Z",
     "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "مَوْسِمِيًّا",
+    "word_plain": "موسميا",
+    "pos": "zərf",
+    "root": "و-س-م",
+    "word_az": "mövsümi olaraq",
+    "sentence_ar": "تُزْهِرُ بَعْضُ النَّبَاتَاتِ مَوْسِمِيًّا فِي فَصْلِ الرَّبِيعِ فَقَطْ عِنْدَمَا يَعْتَدِلُ الْجَوُّ.",
+    "sentence_az": "Bəzi bitkilər yalnız bahar fəslində, hava mülayimləşəndə mövsümi olaraq çiçəkləyir.",
+    "topic": "bitkilər",
+    "created_at": "2026-12-30T01:23:36.064Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "اِنْقَضَى",
+    "word_plain": "انقضى",
+    "pos": "feil",
+    "root": "ق-ض-ي",
+    "word_az": "ötüb keçdi",
+    "sentence_ar": "اِنْقَضَى الْوَقْتُ الْمُحَدَّدُ لِلِامْتِحَانِ قَبْلَ أَنْ يُكْمِلَ الطَّالِبُ إِجَابَتَهُ.",
+    "sentence_az": "Tələbə cavabını tamamlamazdan əvvəl imtahan üçün müəyyən edilmiş vaxt ötüb keçdi.",
+    "topic": "vaxt",
+    "created_at": "2026-12-30T01:24:38.667Z",
+    "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "حَمِيمٌ",
+    "word_plain": "حميم",
+    "pos": "sifət",
+    "root": "ح-م-م",
+    "word_az": "yaxın",
+    "sentence_ar": "يُعْتَبَرُ زَيْدٌ صَدِيقًا حَمِيمًا يَقِفُ مَعِي فِي السَّرَّاءِ وَالضَّرَّاءِ.",
+    "sentence_az": "Zeyd şadlıqda və kədərdə yanımda olan yaxın bir dost sayılır.",
+    "topic": "dostluq",
+    "created_at": "2026-12-30T01:25:36.458Z",
+    "model": "gemini-3.6-flash"
   }
 ]
