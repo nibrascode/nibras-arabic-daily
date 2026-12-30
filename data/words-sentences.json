@@ -1054,5 +1054,17 @@
     "topic": "yemək",
     "created_at": "2026-12-30T09:49:22.153Z",
     "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "تَجَلُّدٌ",
+    "word_plain": "تجلد",
+    "pos": "isim",
+    "root": "ج-ل-د",
+    "word_az": "dözümlülük",
+    "sentence_ar": "أَظْهَرَ زَيْدٌ تَجَلُّدًا كَبِيرًا عِنْدَ مُوَاجَهَةِ الشَّدَائِدِ دُونَ أَنْ يَشْكُوَ.",
+    "sentence_az": "Zeyd çətinliklərlə üzləşdiyi zaman şikayətlənmədən böyük dözümlülük göstərdi.",
+    "topic": "səbir və mətanət",
+    "created_at": "2026-12-30T10:59:20.684Z",
+    "model": "gemini-3.8-flash"
   }
 ]
