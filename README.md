@@ -4,7 +4,7 @@ Bu repo Google AI Studio (Gemini) API ilə hər gün **1 sorğuda 1 ərəb söz�
 
 <!-- STATS:START -->
 - Hazır söz + cümlə sayı: **90**
-- Son yenilənmə: **30.12.2026 20:38 (Bakı vaxtı)**
+- Son yenilənmə: **31.12.2026 05:09 (Bakı vaxtı)**
 - Son əlavə: **مَسَارٌ** — marşrut
 <!-- STATS:END -->
 
