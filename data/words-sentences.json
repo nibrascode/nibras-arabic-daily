@@ -1246,5 +1246,17 @@
     "topic": "səxavət",
     "created_at": "2026-12-31T16:47:00.890Z",
     "model": "gemini-3.8-flash"
+  },
+  {
+    "word_ar": "شَخَّصَ",
+    "word_plain": "شخص",
+    "pos": "feil",
+    "root": "ش-خ-ص",
+    "word_az": "diaqnoz qoymaq",
+    "sentence_ar": "شَخَّصَ الطَّبِيبُ الْمَاهِرُ الْمَرَضَ بِدِقَّةٍ بَعْدَ فَحْصِ الْمَرِيضِ.",
+    "sentence_az": "Mahir həkim xəstəni müayinə etdikdən sonra xəstəliyə dəqiq diaqnoz qoydu.",
+    "topic": "peşələr",
+    "created_at": "2027-01-01T01:33:21.171Z",
+    "model": "gemini-3.6-flash"
   }
 ]
