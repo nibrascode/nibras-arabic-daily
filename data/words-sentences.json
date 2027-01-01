@@ -1438,5 +1438,53 @@
     "topic": "səfər",
     "created_at": "2027-01-01T17:00:24.632Z",
     "model": "gemini-3.6-flash"
+  },
+  {
+    "word_ar": "قَلْعَةٌ",
+    "word_plain": "قلعة",
+    "pos": "isim",
+    "root": "ق-ل-ع",
+    "word_az": "qala",
+    "sentence_ar": "زَارَ إِبْرَاهِيمُ قَلْعَةً قَدِيمَةً مَعَ أَبِيهِ فِي مَدِينَةِ حَلَبَ.",
+    "sentence_az": "İbrahim atası ilə birlikdə Hələb şəhərində qədim bir qalanı ziyarət etdi.",
+    "topic": "tarix",
+    "created_at": "2027-01-01T17:15:33.087Z",
+    "model": "gemini-3.8-flash"
+  },
+  {
+    "word_ar": "مَوْعِدٌ",
+    "word_plain": "موعد",
+    "pos": "isim",
+    "root": "و-ع-د",
+    "word_az": "təyin olunmuş vaxt, vədə",
+    "sentence_ar": "حَضَرَ عُمَرُ إِلَى الْمَسْجِدِ قَبْلَ مَوْعِدِ الْأَذَانِ بِعَشْرِ دَقَائِقَ.",
+    "sentence_az": "Ömər azan vaxtından on dəqiqə əvvəl məscidə gəldi.",
+    "topic": "Vaxt",
+    "created_at": "2027-01-01T17:28:50.678Z",
+    "model": "gemini-3.8-flash"
+  },
+  {
+    "word_ar": "مِهْنِيًّا",
+    "word_plain": "مهنيا",
+    "pos": "zərf",
+    "root": "م-ه-ن",
+    "word_az": "peşəkar şəkildə",
+    "sentence_ar": "يَعْمَلُ النَّجَّارُ مِهْنِيًّا لِصُنْعِ أَثَاثٍ مَتِينٍ وَجَمِيلٍ.",
+    "sentence_az": "Dülgər möhkəm və gözəl mebel hazırlamaq üçün peşəkar şəkildə işləyir.",
+    "topic": "peşələr",
+    "created_at": "2027-01-01T17:29:13.608Z",
+    "model": "gemini-3.8-flash"
+  },
+  {
+    "word_ar": "جَلِيسٌ",
+    "word_plain": "جليس",
+    "pos": "isim",
+    "root": "ج-ل-س",
+    "word_az": "həmsöhbət, yoldaş",
+    "sentence_ar": "يَحْرِصُ زَيْدٌ عَلَى اخْتِيَارِ الْجَلِيسِ الصَّالِحِ فِي حَيَاتِهِ.",
+    "sentence_az": "Zeyd həyatında əməlisaleh yoldaş seçməyə həmişə can atır.",
+    "topic": "dostluq",
+    "created_at": "2027-01-01T17:29:34.152Z",
+    "model": "gemini-3.8-flash"
   }
 ]
