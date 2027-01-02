@@ -1486,5 +1486,29 @@
     "topic": "dostluq",
     "created_at": "2027-01-01T17:29:34.152Z",
     "model": "gemini-3.8-flash"
+  },
+  {
+    "word_ar": "أَمَانَةٌ",
+    "word_plain": "أمانة",
+    "pos": "isim",
+    "root": "أ-م-ن",
+    "word_az": "əmanət, dürüstlük",
+    "sentence_ar": "أَدَّى إِبْرَاهِيمُ الْمَالَ إِلَى صَاحِبِهِ بِسَبَبِ صِفَةِ الْأَمَانَةِ.",
+    "sentence_az": "İbrahim dürüstlük xüsusiyyətinə görə malı sahibinə qaytardı.",
+    "topic": "əxlaq",
+    "created_at": "2027-01-02T01:14:22.137Z",
+    "model": "gemini-3-flash-preview"
+  },
+  {
+    "word_ar": "مَتْجَرٌ",
+    "word_plain": "متجر",
+    "pos": "isim",
+    "root": "ت-ج-ر",
+    "word_az": "mağaza",
+    "sentence_ar": "فَتَحَ التَّاجِرُ مَتْجَرَهُ الْجَدِيدَ فِي صَبَاحِ الْيَوْمِ لِبَيْعِ الْفَوَاكِهِ.",
+    "sentence_az": "Tacir meyvə satmaq üçün bu gün səhər yeni mağazasını açdı.",
+    "topic": "ticarət",
+    "created_at": "2027-01-02T01:15:11.104Z",
+    "model": "gemini-3.6-flash"
   }
 ]
